@@ -1,3 +1,6 @@
+# Project Specific Ignores
+plan*/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
