@@ -29,6 +29,7 @@ class EModule(StrEnum):
     VERIFICATION = "verification"
     BENCHMARKING = "benchmarking"
     CYTHON = "cython"
+    LAGOBIND = "lagobind"
     HIP = "hip"
 
 
@@ -82,9 +83,11 @@ class Rule:
     section: str
     priority: EPriority
     instruction: str
+    compact: str | None = None
     guidance: str | None = None
     rationale: str | None = None
     source: str | None = None
+    profiles: tuple[EProfile, ...] = ()
     is_project: bool = False
 
 

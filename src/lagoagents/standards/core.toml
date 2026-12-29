@@ -3,6 +3,7 @@ id = "CORE-001"
 section = "workflow"
 priority = "mandatory"
 instruction = "Stay within the requested task scope; do not expand APIs, refactor unrelated code, or perform unsolicited cleanup."
+compact = "Stay in scope; no unsolicited API expansion or unrelated cleanup."
 guidance = "Raise genuine architectural ambiguities before substantial implementation and stop once the requested scope is complete."
 source = "ai_guide.md#1-investigate-before-implementing"
 
@@ -11,6 +12,7 @@ id = "CORE-002"
 section = "workflow"
 priority = "mandatory"
 instruction = "Do not update documentation, unrelated examples, or docstrings unless explicitly requested."
+compact = "Do not edit docs, unrelated examples, or docstrings unless asked."
 source = "ai_guide.md#8-review-core-code-file-by-file"
 
 [[rules]]
@@ -18,6 +20,7 @@ id = "CORE-003"
 section = "workflow"
 priority = "mandatory"
 instruction = "Report verified evidence: state the exact commands and tests run, observed outcomes, and untested paths. Never claim unexecuted checks passed."
+compact = "Report exact commands run, outcomes, and untested paths; never claim unexecuted checks passed."
 guidance = "Capture verbose build, test, and benchmark output in local logs; summarise relevant failures concisely instead of dumping raw logs."
 source = "ai_guide.md#4-establish-independent-verification"
 
@@ -34,6 +37,7 @@ id = "CORE-005"
 section = "engineering"
 priority = "mandatory"
 instruction = "Prioritise correctness first, then performance (where applicable) and user-facing simplicity. Prefer simple, explicit code over speculative abstractions."
+compact = "Prioritise correctness, performance, and simplicity; avoid speculative abstractions and dead code."
 guidance = "Avoid single-use helper layers, unnecessary indirection, and dead code left behind after refactors."
 source = "performance_oriented_software_guide.md#10-general-code-conventions"
 
@@ -42,6 +46,7 @@ id = "CORE-006"
 section = "engineering"
 priority = "mandatory"
 instruction = "Do not add backwards-compatibility shims, deprecated aliases, or legacy wrappers unless explicitly requested."
+compact = "No compatibility shims, deprecated aliases, or legacy wrappers unless asked."
 source = "ai_guide.md#7-run-an-independent-style-and-quality-review"
 
 [[rules]]
@@ -49,13 +54,15 @@ id = "CORE-007"
 section = "engineering"
 priority = "mandatory"
 instruction = "Validate external inputs early at API boundaries and fail explicitly; never silently guess or continue with invalid data."
+compact = "Validate external inputs early at boundaries; fail explicitly, never silently guess."
 source = "performance_oriented_software_guide.md#7-failure-and-api-design"
 
 [[rules]]
 id = "CORE-008"
 section = "engineering"
-priority = "mandatory"
+priority = "recommended"
 instruction = "Keep computation separate from file I/O, plotting, logging, and user interaction; library routines must be silent by default."
+compact = "Separate computation from I/O, plotting, and logging; keep library routines silent."
 source = "performance_oriented_software_guide.md#7-failure-and-api-design"
 
 [[rules]]
@@ -63,6 +70,7 @@ id = "CORE-009"
 section = "engineering"
 priority = "mandatory"
 instruction = "Add a focused regression test for every reproducible bug fix."
+compact = "Add a regression test for every reproducible bug fix."
 source = "performance_oriented_software_guide.md#1-correctness-and-verification"
 
 [[rules]]

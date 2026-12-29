@@ -109,18 +109,22 @@ def test_fixture_profiles_preserve_mandatory_rules(
     # Every mandatory rule must survive in both standard and local modes.
     for rule in resolved.rules:
         assert rule.rule_id in std_text
+        expected_local = rule.compact or rule.instruction
         if rule.priority == EPriority.MANDATORY:
-            assert rule.rule_id in loc_text
-            assert rule.instruction in loc_text
+            assert expected_local in loc_text
         else:
-            assert rule.rule_id not in loc_text
+            assert expected_local not in loc_text
+
+    # Pure Zig must not pull in Python-only performance rules.
+    if fixture_name == "pure_zig":
+        assert "PERF-005" not in std_text
 
     # Binding robustness fixture must NOT pull in scientific/perf rules.
     if fixture_name == "native_binding_robustness":
         assert "PERF-001" not in std_text
         assert "SCI-001" not in std_text
         assert "CYTH-002" in std_text
-        assert "BIND-001" in loc_text
+        assert "Prioritise robustness, generality" in loc_text
 
 
 def test_local_mode_warns_without_truncating_mandatory_rules() -> None:
@@ -156,4 +160,4 @@ def test_local_mode_warns_without_truncating_mandatory_rules() -> None:
     assert len(stats.warnings) == 1
     assert "without truncation" in stats.warnings[0]
     for rule in many_rules:
-        assert rule.rule_id in loc_text
+        assert rule.instruction in loc_text

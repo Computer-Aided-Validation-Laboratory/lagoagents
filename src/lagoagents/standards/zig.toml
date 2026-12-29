@@ -3,6 +3,7 @@ id = "ZIG-001"
 section = "zig"
 priority = "mandatory"
 instruction = "Pass allocators explicitly to every allocating, resizing, or freeing operation; never store allocators in application types or hide allocation."
+compact = "Pass allocators explicitly (`outer_alloc` returned, `local_alloc` scratch); never store allocators in types."
 guidance = "Use `outer_alloc` for returned memory and `local_alloc` for scratch memory; never return memory backed by `local_alloc`."
 source = "zig_style_guide.md#5-allocation-ownership-and-cleanup"
 
@@ -11,6 +12,7 @@ id = "ZIG-002"
 section = "zig"
 priority = "mandatory"
 instruction = "Keep cleanup local with `defer` and `errdefer` placed immediately after resource acquisition."
+compact = "Place `defer`/`errdefer` immediately after resource acquisition."
 source = "zig_style_guide.md#5-allocation-ownership-and-cleanup"
 
 [[rules]]
@@ -18,21 +20,24 @@ id = "ZIG-003"
 section = "zig"
 priority = "mandatory"
 instruction = "Use Zig errors for legitimate runtime failures, `std.debug.assert` for internal invariants, and `unreachable` only for states impossible by construction."
+compact = "Use Zig errors for runtime failure, `std.debug.assert` for invariants, `unreachable` only if impossible; no `catch unreachable`."
 guidance = "Never hide legitimate runtime failures behind `catch unreachable`, `orelse unreachable`, or fabricated defaults."
 source = "zig_style_guide.md#4-failure-and-contracts"
 
 [[rules]]
 id = "ZIG-004"
 section = "zig"
-priority = "mandatory"
+priority = "recommended"
 instruction = "Express ownership and mutability with slices (`[]const T`, `[]T`) and pointers (`*const T`, `*T`); default to `const` inputs unless mutation is required."
+compact = "Use `[]const T`/`[]T` and `*const T`/`*T`; default to `const` inputs."
 source = "zig_style_guide.md#2-types-and-data-representation"
 
 [[rules]]
 id = "ZIG-005"
 section = "zig"
-priority = "mandatory"
+priority = "recommended"
 instruction = "Model states and variants with `enum`, `?T`, and `union(enum)` rather than loosely coupled booleans, manual tags, or string flags."
+compact = "Use `enum`, `?T`, and `union(enum)` instead of loose booleans/tags; prefer comptime or `switch` dispatch."
 guidance = "Prefer compile-time dispatch for statically known implementations, `union(enum)`/`switch` for closed runtime sets, and function pointers only for genuinely dynamic dispatch."
 source = "zig_style_guide.md#3-variants-and-dispatch"
 
@@ -41,6 +46,7 @@ id = "ZIG-006"
 section = "zig"
 priority = "mandatory"
 instruction = "Pass `std.Io` explicitly to functions performing I/O and prefer `std.Io` concurrency facilities unless direct `std.Thread` control is justified."
+compact = "Pass `std.Io` explicitly for I/O and concurrency unless `std.Thread` is justified."
 source = "zig_style_guide.md#6-io-and-concurrency"
 
 [[rules]]
@@ -48,6 +54,7 @@ id = "ZIG-007"
 section = "zig"
 priority = "mandatory"
 instruction = "Use `std.testing.allocator` (for leak detection) and `std.testing.io` in local `test` blocks, and test every deliberately returned error path."
+compact = "Use `std.testing.allocator` and `std.testing.io` in tests; test every returned error path."
 source = "zig_style_guide.md#1-testing-and-verification"
 
 [[rules]]
@@ -55,6 +62,7 @@ id = "ZIG-008"
 section = "zig"
 priority = "mandatory"
 instruction = "Run `zig fmt` on every edited Zig file."
+compact = "Run `zig fmt` on edited Zig files."
 source = "zig_style_guide.md#12-formatting-naming-and-file-structure"
 
 [[rules]]
@@ -78,3 +86,11 @@ section = "zig"
 priority = "recommended"
 instruction = "Use descriptive verb function names and noun type names; break complex cast chains into named intermediates and avoid unexplained `_ = value;` discards."
 source = "zig_style_guide.md#10-expressions-casts-and-discards"
+
+[[rules]]
+id = "ZIG-012"
+section = "zig"
+priority = "mandatory"
+instruction = "Use only build/test commands verified for this repository; for unlisted targets or options, run `zig build --help` or inspect `build.zig` and `dev/README.md` rather than assuming commands from sibling repositories."
+compact = "Use only verified repo commands; discover unlisted targets via `zig build --help`, `build.zig`, or `dev/README.md`."
+source = "ai_guide.md#1-investigate-before-implementing"

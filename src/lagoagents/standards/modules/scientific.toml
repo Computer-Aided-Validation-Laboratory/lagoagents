@@ -3,6 +3,7 @@ id = "SCI-001"
 section = "scientific"
 priority = "mandatory"
 instruction = "Preserve documented numerical contracts: coordinate systems, pixel centres, element/node ordering, sign conventions, array shapes, axis meanings, dtypes, and floating-point precision."
+compact = "Preserve numerical contracts: coordinates, pixel centres, element ordering, signs, shapes, dtypes, precision."
 source = "python_style_guide.md#10-numpy-scipy-and-numerical-code"
 
 [[rules]]
@@ -10,13 +11,15 @@ id = "SCI-002"
 section = "scientific"
 priority = "mandatory"
 instruction = "Default to `f64`/`float64` for scientific calculations unless explicitly configured otherwise; never silently reduce precision or enable relaxed floating-point semantics."
+compact = "Default to `f64`/`float64`; never silently reduce precision or relax FP semantics."
 source = "performance_oriented_software_guide.md#1-correctness-and-verification"
 
 [[rules]]
 id = "SCI-003"
 section = "scientific"
-priority = "mandatory"
+priority = "recommended"
 instruction = "Treat numerical code as unitless by default (caller supplies consistent units); never silently convert or assume mixed units unless the API explicitly requires it."
+compact = "Keep numerical code unitless by default; never silently convert units."
 source = "python_style_guide.md#10-numpy-scipy-and-numerical-code"
 
 [[rules]]
@@ -24,6 +27,7 @@ id = "SCI-004"
 section = "scientific"
 priority = "mandatory"
 instruction = "Handle numerical edge cases (NaN, Inf, zero dimensions, singular/ill-conditioned systems) explicitly within the documented contract; never mask them with fabricated defaults."
+compact = "Handle NaN, Inf, zero-size, and singular edge cases explicitly; never fabricate defaults."
 source = "performance_oriented_software_guide.md#7-failure-and-api-design"
 
 [[rules]]

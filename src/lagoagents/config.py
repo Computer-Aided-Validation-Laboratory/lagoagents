@@ -28,6 +28,7 @@ MODULE_ORDER: tuple[EModule, ...] = (
     EModule.VERIFICATION,
     EModule.BENCHMARKING,
     EModule.CYTHON,
+    EModule.LAGOBIND,
     EModule.HIP,
 )
 
@@ -338,6 +339,7 @@ def _parse_project_rules(raw_rules: Any, path: Path) -> tuple[Rule, ...]:
         priority_raw = _require_non_empty_str(item, "priority", ctx)
         priority = _parse_priority(priority_raw, ctx)
         instruction = _require_non_empty_str(item, "instruction", ctx)
+        compact = _optional_str(item.get("compact"), f"{ctx}.compact")
         section = _optional_str(item.get("section"), f"{ctx}.section")
         guidance = _optional_str(item.get("guidance"), f"{ctx}.guidance")
         rationale = _optional_str(item.get("rationale"), f"{ctx}.rationale")
@@ -348,6 +350,7 @@ def _parse_project_rules(raw_rules: Any, path: Path) -> tuple[Rule, ...]:
                 section=section or "project",
                 priority=priority,
                 instruction=instruction,
+                compact=compact,
                 guidance=guidance,
                 rationale=rationale,
                 source=source,

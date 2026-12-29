@@ -124,6 +124,8 @@ def resolve_standards(
     seen_ids: dict[str, Rule] = {}
     for src_name in sources:
         for rule in _load_rule_file(src_name, valid_sections):
+            if rule.profiles and config.profile not in rule.profiles:
+                continue
             existing = seen_ids.get(rule.rule_id)
             if existing is not None:
                 if existing != rule:
@@ -176,12 +178,19 @@ def _load_rule_file(relative_stem: str, valid_sections: set[str]) -> list[Rule]:
             raise ConfigError(
                 f"Unknown section '{section}' in bundled '{relative_stem}'"
             )
+        raw_profiles = entry.get("profiles", [])
+        rule_profiles = tuple(EProfile(str(p)) for p in raw_profiles)
         rules.append(
             Rule(
                 rule_id=str(entry["id"]),
                 section=section,
                 priority=EPriority(str(entry["priority"])),
                 instruction=str(entry["instruction"]).strip(),
+                compact=(
+                    str(entry["compact"]).strip()
+                    if "compact" in entry
+                    else None
+                ),
                 guidance=(
                     str(entry["guidance"]).strip()
                     if "guidance" in entry
@@ -195,6 +204,7 @@ def _load_rule_file(relative_stem: str, valid_sections: set[str]) -> list[Rule]:
                 source=(
                     str(entry["source"]).strip() if "source" in entry else None
                 ),
+                profiles=rule_profiles,
                 is_project=False,
             )
         )
@@ -243,9 +253,11 @@ def _apply_exceptions(
                     section=rule.section,
                     priority=EPriority.RECOMMENDED,
                     instruction=rule.instruction,
+                    compact=rule.compact,
                     guidance=rule.guidance,
                     rationale=rule.rationale,
                     source=rule.source,
+                    profiles=rule.profiles,
                     is_project=rule.is_project,
                 )
             )

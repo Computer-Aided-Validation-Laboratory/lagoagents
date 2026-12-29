@@ -3,6 +3,7 @@ id = "HIP-001"
 section = "hip"
 priority = "mandatory"
 instruction = "Keep GPU/HIP kernel launches, device allocations, and host-device transfers explicit and amortised outside inner loops; check every HIP runtime/API status code."
+compact = "Keep HIP launches, device allocs, and transfers explicit outside inner loops; check every HIP status."
 source = "performance_oriented_software_guide.md#4-ownership-mutation-and-allocation"
 
 [[rules]]
@@ -10,6 +11,7 @@ id = "HIP-002"
 section = "hip"
 priority = "mandatory"
 instruction = "Verify HIP GPU outputs against the CPU reference implementation with documented tolerances and preserve deterministic or clearly documented reduction behaviour."
+compact = "Verify HIP outputs against CPU reference with documented tolerances and reduction behaviour."
 source = "performance_oriented_software_guide.md#1-correctness-and-verification"
 
 [[rules]]
@@ -17,6 +19,7 @@ id = "HIP-003"
 section = "hip"
 priority = "mandatory"
 instruction = "Isolate HIP/C++ device headers and C ABI shims cleanly so CPU-only builds and tests remain functional when GPU toolchains or hardware are unavailable."
+compact = "Isolate HIP/C++ shims so CPU-only builds/tests work without GPU toolchains."
 source = "performance_oriented_software_guide.md#9-boundaries-and-dependencies"
 
 [[rules]]

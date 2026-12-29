@@ -113,11 +113,9 @@ def _render_local(resolved: ResolvedStandards) -> str:
             )
 
     if resolved.guides:
-        guide_links = ", ".join(
-            f"[{guide.title}]({guide.url})" for guide in resolved.guides
-        )
+        guide_names = ", ".join(guide.filename for guide in resolved.guides)
         lines.append("")
-        lines.append(f"References: {guide_links}.")
+        lines.append(f"Guides (`styleguides/main`): {guide_names}.")
 
     lines.append("")
     return "\n".join(lines)
@@ -207,7 +205,8 @@ def _render_rule_sections(
 
 def _format_rule_line(rule: Rule, *, mode: EMode) -> str:
     if mode == EMode.LOCAL:
-        return f"- **{rule.rule_id}:** {rule.instruction}"
+        text = rule.compact or rule.instruction
+        return f"- {text}"
 
     priority_tag = (
         "" if rule.priority == EPriority.MANDATORY else " *(recommended)*"

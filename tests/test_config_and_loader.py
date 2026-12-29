@@ -98,6 +98,7 @@ def test_profile_composition_and_deduplication() -> None:
             EModule.VERIFICATION,
             EModule.BENCHMARKING,
             EModule.CYTHON,
+            EModule.LAGOBIND,
             EModule.HIP,
         ),
     )
@@ -113,6 +114,7 @@ def test_profile_composition_and_deduplication() -> None:
     assert "VERIF-001" in ids
     assert "BENCH-001" in ids
     assert "CYTH-001" in ids
+    assert "LBIND-001" in ids
     assert "HIP-001" in ids
 
 

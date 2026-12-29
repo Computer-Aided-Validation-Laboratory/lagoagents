@@ -1,0 +1,14 @@
+[[rules]]
+id = "LBIND-001"
+section = "interop"
+priority = "mandatory"
+instruction = "Never manually edit `lagobind`-generated C headers or Cython `.pxd`/`.py` files; update the Zig C ABI or `[tool.lagobind]` in `pyproject.toml` and regenerate with `lagobind gen`."
+compact = "Never hand-edit `lagobind`-generated C/Cython files; edit Zig C ABI or `pyproject.toml` and run `lagobind gen`."
+source = "zig_style_guide.md#9-c-abi"
+
+[[rules]]
+id = "LBIND-002"
+section = "interop"
+priority = "recommended"
+instruction = "Verify generated bindings are up to date with `lagobind gen --check` and keep public Python wrappers shallow around the generated module."
+source = "python_style_guide.md#13-public-api-design"

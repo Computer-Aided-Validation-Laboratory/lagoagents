@@ -53,6 +53,10 @@ guides = ["performance"]
 source = "modules/cython"
 guides = ["python"]
 
+[modules.lagobind]
+source = "modules/lagobind"
+guides = []
+
 [modules.hip]
 source = "modules/hip"
 guides = ["performance", "cpp"]

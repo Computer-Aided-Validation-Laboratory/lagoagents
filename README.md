@@ -78,7 +78,8 @@ All modules default to `false` so irrelevant constraints (such as kernel micro-o
 - `performance` — Data-Oriented Design, zero hot-loop allocation, boundary-only validation, ownership-based threading.
 - `verification` — independent oracles, scalar/SIMD/threaded equivalence, gold-reference protection.
 - `benchmarking` — A/B methodology, warm-up/repeats, separated setup vs kernel timings.
-- `cython` — pure-Python-mode Cython, strict C/Cython/Python ABI contracts, actionable diagnostics.
+- `cython` — hand-authored pure-Python-mode Cython, strict C/Cython/Python ABI contracts, actionable diagnostics.
+- `lagobind` — generated Zig → Cython → Python bindings via `lagobind gen` / `lagobind gen --check` (never hand-patch generated files).
 - `hip` — explicit HIP kernel/transfer lifecycle, CPU parity, CPU-only build isolation.
 
 ### Generation modes
@@ -114,7 +115,8 @@ scientific = true
 performance = true
 verification = true
 benchmarking = true
-cython = true
+cython = false
+lagobind = true
 hip = false
 
 [project]
