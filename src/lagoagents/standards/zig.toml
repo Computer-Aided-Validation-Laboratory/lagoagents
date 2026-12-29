@@ -1,0 +1,80 @@
+[[rules]]
+id = "ZIG-001"
+section = "zig"
+priority = "mandatory"
+instruction = "Pass allocators explicitly to every allocating, resizing, or freeing operation; never store allocators in application types or hide allocation."
+guidance = "Use `outer_alloc` for returned memory and `local_alloc` for scratch memory; never return memory backed by `local_alloc`."
+source = "zig_style_guide.md#5-allocation-ownership-and-cleanup"
+
+[[rules]]
+id = "ZIG-002"
+section = "zig"
+priority = "mandatory"
+instruction = "Keep cleanup local with `defer` and `errdefer` placed immediately after resource acquisition."
+source = "zig_style_guide.md#5-allocation-ownership-and-cleanup"
+
+[[rules]]
+id = "ZIG-003"
+section = "zig"
+priority = "mandatory"
+instruction = "Use Zig errors for legitimate runtime failures, `std.debug.assert` for internal invariants, and `unreachable` only for states impossible by construction."
+guidance = "Never hide legitimate runtime failures behind `catch unreachable`, `orelse unreachable`, or fabricated defaults."
+source = "zig_style_guide.md#4-failure-and-contracts"
+
+[[rules]]
+id = "ZIG-004"
+section = "zig"
+priority = "mandatory"
+instruction = "Express ownership and mutability with slices (`[]const T`, `[]T`) and pointers (`*const T`, `*T`); default to `const` inputs unless mutation is required."
+source = "zig_style_guide.md#2-types-and-data-representation"
+
+[[rules]]
+id = "ZIG-005"
+section = "zig"
+priority = "mandatory"
+instruction = "Model states and variants with `enum`, `?T`, and `union(enum)` rather than loosely coupled booleans, manual tags, or string flags."
+guidance = "Prefer compile-time dispatch for statically known implementations, `union(enum)`/`switch` for closed runtime sets, and function pointers only for genuinely dynamic dispatch."
+source = "zig_style_guide.md#3-variants-and-dispatch"
+
+[[rules]]
+id = "ZIG-006"
+section = "zig"
+priority = "mandatory"
+instruction = "Pass `std.Io` explicitly to functions performing I/O and prefer `std.Io` concurrency facilities unless direct `std.Thread` control is justified."
+source = "zig_style_guide.md#6-io-and-concurrency"
+
+[[rules]]
+id = "ZIG-007"
+section = "zig"
+priority = "mandatory"
+instruction = "Use `std.testing.allocator` (for leak detection) and `std.testing.io` in local `test` blocks, and test every deliberately returned error path."
+source = "zig_style_guide.md#1-testing-and-verification"
+
+[[rules]]
+id = "ZIG-008"
+section = "zig"
+priority = "mandatory"
+instruction = "Run `zig fmt` on every edited Zig file."
+source = "zig_style_guide.md#12-formatting-naming-and-file-structure"
+
+[[rules]]
+id = "ZIG-009"
+section = "zig"
+priority = "recommended"
+instruction = "Use `comptime`, `@Vector`, and `inline`/`inline for` deliberately when they improve generated code; avoid combinatorial specialisation and gratuitous inlining."
+source = "zig_style_guide.md#7-compile-time-specialisation-and-performance"
+
+[[rules]]
+id = "ZIG-010"
+section = "zig"
+priority = "recommended"
+instruction = "Keep internal imports direct to the defining file and avoid accidental multi-hop public re-export chains."
+guidance = "Order source files as: imports, public types/API, implementation in call order, then local `test` blocks at the bottom."
+source = "zig_style_guide.md#8-modules-and-public-api-boundaries"
+
+[[rules]]
+id = "ZIG-011"
+section = "zig"
+priority = "recommended"
+instruction = "Use descriptive verb function names and noun type names; break complex cast chains into named intermediates and avoid unexplained `_ = value;` discards."
+source = "zig_style_guide.md#10-expressions-casts-and-discards"

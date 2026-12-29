@@ -1,0 +1,27 @@
+[[rules]]
+id = "CYTH-001"
+section = "interop"
+priority = "mandatory"
+instruction = "Prefer modern pure-Python-mode Cython where practical; type numerical scalars and memoryviews explicitly and minimise Python object interaction inside hot loops."
+source = "python_style_guide.md#17-cython"
+
+[[rules]]
+id = "CYTH-002"
+section = "interop"
+priority = "mandatory"
+instruction = "Treat C/Cython/Python ABI boundaries as strict contracts: preserve type widths, signedness, alignment, struct layout, contiguity, ownership, lifetimes, and error propagation."
+source = "cpp_style_guide.md#abi-c-apis-and-low-level-features"
+
+[[rules]]
+id = "CYTH-003"
+section = "interop"
+priority = "mandatory"
+instruction = "Reject unsupported or ambiguous binding inputs with actionable diagnostics; never silently omit declarations, guess types, or emit knowingly broken bindings."
+source = "python_style_guide.md#5-errors-warnings-and-validation"
+
+[[rules]]
+id = "CYTH-004"
+section = "interop"
+priority = "recommended"
+instruction = "Keep the public Python API shallow and Pythonic even when the underlying Cython/native wrapper is specialised."
+source = "python_style_guide.md#17-cython"

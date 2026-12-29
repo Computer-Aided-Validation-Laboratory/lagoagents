@@ -1,0 +1,37 @@
+[[rules]]
+id = "PERF-001"
+section = "performance"
+priority = "mandatory"
+instruction = "Do not allocate heap memory inside hot loops (per pixel, sample, element, node, SIMD batch, or solver iteration)."
+guidance = "Preallocate reusable buffers and per-worker scratch storage outside computational kernels."
+rationale = "Repeated allocations add overhead, cache churn, and unpredictable latency."
+source = "performance_oriented_software_guide.md#4-ownership-mutation-and-allocation"
+
+[[rules]]
+id = "PERF-002"
+section = "performance"
+priority = "mandatory"
+instruction = "Validate external inputs once at preparation/API boundaries; inside validated hot kernels rely on established invariants and debug assertions rather than repeated payload scans."
+source = "performance_oriented_software_guide.md#7-failure-and-api-design"
+
+[[rules]]
+id = "PERF-003"
+section = "performance"
+priority = "mandatory"
+instruction = "Design data layouts for contiguous memory access, cache locality, and predictable traversal (choosing SoA vs AoS from actual access patterns); avoid pointer chasing and object graphs in hot paths."
+source = "performance_oriented_software_guide.md#3-data-and-memory-for-performance"
+
+[[rules]]
+id = "PERF-004"
+section = "performance"
+priority = "mandatory"
+instruction = "Design multithreading around independent chunk ownership and per-worker scratch rather than mutexes, shared mutable state, or false sharing."
+guidance = "Follow the scalar -> SIMD -> multithreaded progression, keeping scalar reference paths where practical."
+source = "performance_oriented_software_guide.md#5-execution-strategy"
+
+[[rules]]
+id = "PERF-005"
+section = "performance"
+priority = "recommended"
+instruction = "In Python numerical code, vectorise with NumPy/SciPy instead of element-wise Python loops and avoid unintentional array copies or hidden view aliasing."
+source = "python_style_guide.md#10-numpy-scipy-and-numerical-code"
