@@ -1,0 +1,86 @@
+[[rules]]
+id = "PY-001"
+section = "python"
+priority = "mandatory"
+instruction = "Type-annotate all function parameters, return values, and public attributes using modern union syntax (`T | None`); avoid `Any`."
+compact = "Type-annotate all parameters, returns, and public attributes (`T | None`); avoid `Any`."
+source = "python_style_guide.md#3-type-hints"
+
+[[rules]]
+id = "PY-002"
+section = "python"
+priority = "mandatory"
+instruction = "Follow CAV Python naming: `snake_case` verbs for functions, descriptive variables, `PascalCase` nouns for classes (major concept first, e.g. `FieldScalar`), `I` prefix for ABCs, `E` prefix for Enums, `UPPER_SNAKE_CASE` for constants."
+compact = "Naming: `snake_case` verb funcs, `PascalCase` noun classes (major first), `I` ABCs, `E` Enums, `UPPER_SNAKE` consts."
+source = "python_style_guide.md#2-naming"
+
+[[rules]]
+id = "PY-003"
+section = "python"
+priority = "recommended"
+instruction = "Use explicit `Enum` types for finite option sets instead of string literals or `Literal`, and `T | None` instead of redundant enable/disable boolean flags."
+compact = "Use `Enum` for finite options and `T | None` instead of enable booleans; keyword-only config args."
+guidance = "Use keyword-only arguments for optional configuration and avoid positional booleans."
+source = "python_style_guide.md#4-functions-and-control-flow"
+
+[[rules]]
+id = "PY-004"
+section = "python"
+priority = "mandatory"
+instruction = "Restrict inheritance to single-layer pure abstract interfaces (`ABC`); never use concrete implementation inheritance, multiple inheritance, or mix-ins."
+compact = "Single-layer pure `ABC` inheritance only; no concrete/multiple inheritance or mix-ins; prefer `@dataclass(slots=True)`."
+guidance = "Prefer plain functions, composition, dependency injection, and `@dataclass(slots=True)` for structured data."
+source = "python_style_guide.md#7-classes-abstraction-and-inheritance"
+
+[[rules]]
+id = "PY-005"
+section = "python"
+priority = "mandatory"
+instruction = "Never use banned Python features: operator overloading, `@property`, metaclasses, monkey patching, custom `__getattr__`/`__getattribute__`/`__setattr__`, double-underscore name mangling, dynamic attribute creation, wildcard imports, `eval()`, or `exec()`."
+compact = "Banned: operator overloading, `@property`, metaclasses, monkey patching, custom `__get/setattr__`, `__mangling`, dynamic attrs, `import *`, `eval`/`exec`."
+source = "python_style_guide.md#8-restricted-and-banned-python-features"
+
+[[rules]]
+id = "PY-006"
+section = "python"
+priority = "mandatory"
+instruction = "Never silently mutate caller-owned arguments or use mutable global state; make mutation explicit via a returned value or `out=` parameter."
+compact = "No silent argument mutation or mutable globals; mutate only via return value or `out=`."
+source = "python_style_guide.md#9-argument-mutation-and-side-effects"
+
+[[rules]]
+id = "PY-007"
+section = "python"
+priority = "mandatory"
+instruction = "Fail explicitly with specific exceptions; never use bare `except:`, silent recovery, or exceptions for normal control flow."
+compact = "Raise specific exceptions; no bare `except:`, silent recovery, or exceptions for control flow."
+guidance = "Keep `try` blocks narrow and reserve `assert` for programmer invariants."
+source = "python_style_guide.md#5-errors-warnings-and-validation"
+
+[[rules]]
+id = "PY-008"
+section = "python"
+priority = "recommended"
+instruction = "Use `pathlib.Path` for filesystem paths, Ruff (88-character line limit) for formatting/linting, Pyright for type checking, and shallow public imports (`package.submodule.thing`)."
+source = "python_style_guide.md#15-file-and-path-handling"
+
+[[rules]]
+id = "PY-009"
+section = "python"
+priority = "recommended"
+instruction = "Use guard clauses, named intermediate predicates, and simple one-line comprehensions; use lambdas only for trivial callbacks or sort keys."
+source = "python_style_guide.md#1-formatting"
+
+[[rules]]
+id = "PY-010"
+section = "python"
+priority = "recommended"
+instruction = "Use NumPy-style docstrings for public APIs, documenting array shapes, axis meanings, dtypes, units, assumptions, and raised exceptions."
+source = "python_style_guide.md#19-comments-and-docstrings"
+
+[[rules]]
+id = "PY-011"
+section = "python"
+priority = "recommended"
+instruction = "Use `pytest` fixtures (with `yield` for teardown) and `@pytest.mark.parametrize`; test observable behaviour rather than private internals or trivial constructors."
+source = "python_style_guide.md#18-testing-and-correctness"

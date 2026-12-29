@@ -1,0 +1,23 @@
+[[rules]]
+id = "BENCH-001"
+section = "benchmarking"
+priority = "mandatory"
+instruction = "A/B benchmark performance-sensitive changes on representative workloads under equivalent inputs, precision, SIMD, compiler flags, and thread counts; do not keep optimisations that lack measured benefit."
+compact = "A/B benchmark optimisations on representative equivalent workloads; drop neutral/slower changes."
+source = "performance_oriented_software_guide.md#8-benchmarking-and-performance-validation"
+
+[[rules]]
+id = "BENCH-002"
+section = "benchmarking"
+priority = "recommended"
+instruction = "Separate setup/preparation/I/O timings from hot-kernel timings, use adequate warm-up and repeated runs, and report representative statistics with variability and environment details."
+compact = "Separate setup/I/O from kernel timings; use warm-up, repeats, statistics, and environment details."
+source = "performance_oriented_software_guide.md#8-benchmarking-and-performance-validation"
+
+[[rules]]
+id = "BENCH-003"
+section = "benchmarking"
+priority = "mandatory"
+instruction = "Never claim speedups from incomparable workloads, reduced convergence criteria, skipped validation, or weakened numerical accuracy."
+compact = "Never claim speedups from incomparable workloads, relaxed convergence, or weakened accuracy."
+source = "performance_oriented_software_guide.md#8-benchmarking-and-performance-validation"

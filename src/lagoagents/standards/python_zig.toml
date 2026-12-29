@@ -1,0 +1,32 @@
+[[rules]]
+id = "PYZIG-001"
+section = "interop"
+priority = "mandatory"
+instruction = "Keep the Zig-to-Python C ABI minimal and explicit using `extern struct`, C pointers, fixed-width primitives, and explicit status/error codes; never expose native Zig internals across the ABI."
+compact = "Minimal C ABI (`extern struct`, C pointers, fixed-width primitives, error codes); never expose Zig internals."
+source = "zig_style_guide.md#9-c-abi"
+
+[[rules]]
+id = "PYZIG-002"
+section = "interop"
+priority = "mandatory"
+instruction = "Define memory ownership, allocation/deallocation responsibility, array contiguity, shape, dtype, and lifetime explicitly at the Python/native boundary."
+compact = "Make ownership, deallocation, contiguity, shape, dtype, and lifetime explicit at the Python/native boundary."
+guidance = "Validate external buffers, shapes, and dtypes once at the boundary before invoking native kernels."
+source = "performance_oriented_software_guide.md#9-boundaries-and-dependencies"
+
+[[rules]]
+id = "PYZIG-003"
+section = "interop"
+priority = "mandatory"
+instruction = "Propagate native failures explicitly into Python exceptions; never silently ignore error codes or return uninitialised buffers."
+compact = "Propagate native errors as Python exceptions; never ignore status codes or return uninitialised buffers."
+source = "python_style_guide.md#5-errors-warnings-and-validation"
+
+[[rules]]
+id = "PYZIG-004"
+section = "interop"
+priority = "mandatory"
+instruction = "Test Python/native bindings against the built native library, covering valid calls, array layouts, ownership/cleanup, and error paths—not just symbol presence."
+compact = "Test bindings against the built library: valid calls, layouts, cleanup, and error paths."
+source = "zig_style_guide.md#9-c-abi"

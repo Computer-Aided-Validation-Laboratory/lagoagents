@@ -1,0 +1,106 @@
+version = "2026.12.0"
+styleguides_base_url = "https://github.com/Computer-Aided-Validation-Laboratory/styleguides/blob/main/guides"
+
+[guides.python]
+title = "CAVL Python Style Guide"
+filename = "python_style_guide.md"
+
+[guides.zig]
+title = "CAVL Zig Style Guide"
+filename = "zig_style_guide.md"
+
+[guides.performance]
+title = "CAVL Performance Oriented Software Guide"
+filename = "performance_oriented_software_guide.md"
+
+[guides.cpp]
+title = "CAVL C++ Style Guide"
+filename = "cpp_style_guide.md"
+
+[guides.ai]
+title = "CAVL Agentic Coding Guide"
+filename = "ai_guide.md"
+
+[profiles.python]
+sources = ["core", "python"]
+guides = ["python"]
+
+[profiles.zig]
+sources = ["core", "zig"]
+guides = ["performance", "zig"]
+
+[profiles.python-zig]
+sources = ["core", "zig", "python", "python_zig"]
+guides = ["performance", "zig", "python"]
+
+[modules.scientific]
+source = "modules/scientific"
+guides = []
+
+[modules.performance]
+source = "modules/performance"
+guides = ["performance"]
+
+[modules.verification]
+source = "modules/verification"
+guides = []
+
+[modules.benchmarking]
+source = "modules/benchmarking"
+guides = ["performance"]
+
+[modules.cython]
+source = "modules/cython"
+guides = ["python"]
+
+[modules.lagobind]
+source = "modules/lagobind"
+guides = []
+
+[modules.hip]
+source = "modules/hip"
+guides = ["performance", "cpp"]
+
+[[sections]]
+id = "workflow"
+title = "Agent Workflow & Execution"
+
+[[sections]]
+id = "engineering"
+title = "Core Engineering"
+
+[[sections]]
+id = "zig"
+title = "Zig Standards"
+
+[[sections]]
+id = "python"
+title = "Python Standards"
+
+[[sections]]
+id = "interop"
+title = "Native Interoperability & Bindings"
+
+[[sections]]
+id = "scientific"
+title = "Scientific & Numerical Computing"
+
+[[sections]]
+id = "performance"
+title = "Performance & Memory"
+
+[[sections]]
+id = "verification"
+title = "Testing & Numerical Verification"
+
+[[sections]]
+id = "benchmarking"
+title = "Benchmarking"
+
+[[sections]]
+id = "hip"
+title = "HIP & GPU Computing"
+
+[[sections]]
+id = "project"
+title = "Project-Specific Rules"

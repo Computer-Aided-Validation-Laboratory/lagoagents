@@ -1,0 +1,31 @@
+[[rules]]
+id = "VERIF-001"
+section = "verification"
+priority = "mandatory"
+instruction = "Never silently regenerate gold reference outputs, weaken assertions, or loosen tolerances to make failing tests pass without explicit user approval."
+compact = "Never silently regenerate gold outputs, weaken assertions, or loosen tolerances."
+source = "ai_guide.md#4-establish-independent-verification"
+
+[[rules]]
+id = "VERIF-002"
+section = "verification"
+priority = "mandatory"
+instruction = "Verify numerical behaviour against independent oracles (analytic solutions, invariants, conservation laws, manufactured solutions, or approved gold references) rather than duplicating implementation logic in tests."
+compact = "Verify numerics against independent oracles (analytic, invariants, gold), not duplicated implementation logic."
+source = "performance_oriented_software_guide.md#1-correctness-and-verification"
+
+[[rules]]
+id = "VERIF-003"
+section = "verification"
+priority = "mandatory"
+instruction = "Verify numerical equivalence across scalar, SIMD, threaded, precision, and backend variants using exact equality where warranted or justified absolute/relative tolerances."
+compact = "Verify scalar/SIMD/threaded/precision/backend equivalence with justified tolerances."
+source = "performance_oriented_software_guide.md#1-correctness-and-verification"
+
+[[rules]]
+id = "VERIF-004"
+section = "verification"
+priority = "recommended"
+instruction = "Any faster approximation (lookup tables, reduced precision, approximate maths, relaxed solver tolerances) must be verified for both accuracy error and runtime against a direct higher-fidelity reference."
+compact = "Verify approximations for both accuracy error and runtime against a higher-fidelity reference."
+source = "performance_oriented_software_guide.md#1-correctness-and-verification"
